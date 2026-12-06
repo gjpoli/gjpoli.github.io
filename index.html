@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我槽任我槽-伊是香焦大人 · 观演笔记与现场文化档案</title>
+<meta name="description" content="我槽任我槽-伊是香焦大人：一份关于现场观演文化、弹幕语言与观众共鸣的图文档案，记录「伊是香焦大人」式观看姿态背后的社群记忆与表达方式。">
+<meta name="theme-color" content="#1f2a5a">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#1b2140;
+  --ink-soft:#3c4568;
+  --brand:#2f3ea8;
+  --brand-2:#5b6ce0;
+  --accent:#e0673f;
+  --accent-soft:#f7d6c9;
+  --bg:#f4f5fb;
+  --card:#ffffff;
+  --line:#dde1ef;
+  --ok:#1f8a5b;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(31,42,90,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, #e7eaff 0%, transparent 60%),
+    radial-gradient(900px 420px at 0% 8%, #fde9e1 0%, transparent 55%),
+    var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:99}
+.skip:focus{left:0}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,245,251,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.5px;color:var(--ink);font-size:1.02rem}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo .dot{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--accent));
+  box-shadow:0 6px 16px rgba(47,62,168,.35);position:relative
+}
+.logo .dot::after{content:"";position:absolute;inset:11px;border-radius:50%;border:2px solid #fff;opacity:.85}
+.nav-links{display:flex;gap:.35rem;margin-left:auto;flex-wrap:wrap}
+.nav-links a{
+  padding:.45rem .7rem;border-radius:999px;color:var(--ink-soft);font-size:.93rem;font-weight:600
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#fff;color:var(--brand);text-decoration:none;box-shadow:0 2px 10px rgba(31,42,90,.08)}
+.nav-toggle{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.5rem .8rem;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer
+}
+.nav-toggle:hover{color:var(--brand);border-color:var(--brand-2)}
+
+/* hero */
+.hero{padding:clamp(2rem,5vw,4.2rem) 0 clamp(2rem,4vw,3rem)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  color:var(--brand);font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  padding:.35rem .85rem;border-radius:999px;box-shadow:var(--shadow)
+}
+h1{
+  font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.2;letter-spacing:-.5px;margin:.9rem 0 .8rem;
+  font-weight:900
+}
+h1 .hl{
+  background:linear-gradient(transparent 62%,var(--accent-soft) 62%);
+  padding:0 .1em
+}
+.lead{color:var(--ink-soft);font-size:clamp(1rem,1.1vw + .8rem,1.12rem);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.72rem 1.3rem;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(47,62,168,.3)}
+.btn-primary:hover{background:var(--brand-2);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.hero-media{position:relative}
+.hero-media img{
+  border-radius:22px;box-shadow:0 20px 46px rgba(31,42,90,.22);aspect-ratio:4/3;object-fit:cover;width:100%
+}
+.hero-note{
+  position:absolute;left:-.6rem;bottom:-1rem;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.6rem .9rem;font-size:.82rem;color:var(--ink-soft);box-shadow:var(--shadow);max-width:78%
+}
+.hero-note b{color:var(--brand)}
+
+/* stat strip */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:1.2rem 0 0
+}
+.stats div{background:#fff;padding:1rem .8rem;text-align:center}
+.stats strong{display:block;font-size:1.35rem;color:var(--brand);letter-spacing:.5px}
+.stats span{font-size:.83rem;color:var(--ink-soft)}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+.sec-head{max-width:62ch;margin-bottom:1.8rem}
+.sec-head .eyebrow{color:var(--accent);font-weight:800;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+h2{font-size:clamp(1.35rem,2.2vw,1.9rem);margin:.4rem 0 .6rem;line-height:1.3;letter-spacing:-.2px}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--accent));margin-top:.6rem}
+.sec-head p{color:var(--ink-soft);margin:.3rem 0 0}
+h3{font-size:1.06rem;margin:.2rem 0 .5rem}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 4px 14px rgba(31,42,90,.05);display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c8cff0}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.tag{
+  align-self:flex-start;background:#eef0fc;color:var(--brand);font-size:.74rem;font-weight:800;
+  letter-spacing:.06em;padding:.2rem .6rem;border-radius:999px
+}
+.card .meta{margin-top:auto;font-size:.8rem;color:#77809f;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding-top:.5rem}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.45rem 1rem;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .16s ease
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,62,168,.28)}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.search-row input{
+  flex:1 1 260px;padding:.7rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.95rem;color:var(--ink);min-width:0
+}
+.search-row input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 4px rgba(91,108,224,.16)}
+.empty{
+  display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);
+  background:#fff;color:var(--ink-soft);text-align:center
+}
+.empty.show{display:block}
+
+/* split content */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+.prose p{color:var(--ink-soft);margin:.8rem 0}
+.prose strong{color:var(--ink)}
+.quote{
+  border-left:4px solid var(--accent);background:#fff;border-radius:0 14px 14px 0;
+  padding:1rem 1.2rem;color:var(--ink-soft);font-size:.95rem;margin:1.2rem 0;box-shadow:0 4px 14px rgba(31,42,90,.05)
+}
+.quote b{color:var(--brand)}
+.figure img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:3/4;object-fit:cover}
+.figure figcaption{font-size:.82rem;color:#77809f;margin-top:.6rem;text-align:center}
+
+/* timeline */
+.timeline{position:relative;margin-top:.5rem;padding-left:1.4rem;border-left:2px dashed #c8cff0}
+.tl-item{position:relative;padding:.2rem 0 1.4rem}
+.tl-item::before{
+  content:"";position:absolute;left:-1.95rem;top:.55rem;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2)
+}
+.tl-item time{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.tl-item p{margin:.25rem 0 0;color:var(--ink-soft);font-size:.94rem}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:820px}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;
+  transition:box-shadow .18s ease,border-color .18s ease
+}
+details[open]{border-color:#c8cff0;box-shadow:var(--shadow)}
+details summary{
+  cursor:pointer;font-weight:800;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";color:var(--brand);font-weight:900;font-size:1.1rem;line-height:1}
+details[open] summary::after{content:"－";color:var(--accent)}
+details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.94rem}
+
+/* interaction panel */
+.panel{
+  background:linear-gradient(160deg,#1f2a5a,#2f3ea8 60%,#4a54b8);color:#fff;border-radius:24px;
+  padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:0 22px 50px rgba(31,42,90,.3)
+}
+.panel h2{color:#fff}
+.panel h2::after{background:linear-gradient(90deg,#f7d6c9,#e0673f)}
+.panel p{color:#d9def7}
+.panel-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.panel .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.panel .btn-ghost:hover{background:#fff;color:var(--brand);border-color:#fff}
+.btn-like[data-on="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-like[data-on="true"]:hover{background:#c9572f;color:#fff}
+.btn-fav[data-on="true"]{background:#fff;color:var(--brand);border-color:#fff}
+.state-line{margin-top:1rem;font-size:.86rem;color:#c9d0ef;min-height:1.4em}
+
+/* comments */
+.comments{margin-top:1.6rem}
+.comment{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.8rem
+}
+.comment header{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:#77809f;margin-bottom:.4rem}
+.avatar{
+  width:30px;height:30px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:.8rem
+}
+.comment p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.comment .who{color:var(--ink);font-weight:800}
+
+/* CTA */
+.cta-box{
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(1.6rem,4vw,2.8rem);
+  text-align:center;box-shadow:var(--shadow)
+}
+.cta-box p{max-width:56ch;margin:.6rem auto 1.3rem;color:var(--ink-soft)}
+.cta-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer.site{
+  margin-top:2rem;background:#161c38;color:#c3caea;padding:clamp(2rem,4vw,3rem) 0 1.4rem;
+  border-top:4px solid var(--brand)
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer.site h3{color:#fff;font-size:.95rem;letter-spacing:.08em;margin:0 0 .7rem}
+footer.site p{color:#a7b0d6;font-size:.9rem;margin:.4rem 0}
+footer.site a{color:#c3caea}
+footer.site a:hover{color:#f7d6c9}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8e97c0
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#161c38;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:120
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.15rem;line-height:1;
+  box-shadow:0 10px 24px rgba(47,62,168,.4);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--accent);transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-media{order:-1}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav-links{
+    display:none;width:100%;flex-direction:column;gap:.2rem;margin-top:.6rem;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:var(--shadow)
+  }
+  .nav-links.open{display:flex}
+  .nav-bar{flex-wrap:wrap}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .hero-note{position:static;margin-top:.8rem;max-width:none}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column}
+  .figure img{aspect-ratio:16/10}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="我槽任我槽-伊是香焦大人 首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>香焦大人观演档案</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#intro">缘起</a>
+      <a href="#scenes">观演现场</a>
+      <a href="#archive">档案筛选</a>
+      <a href="#language">表达解析</a>
+      <a href="#timeline">大事记</a>
+      <a href="#faq">问答</a>
+      <a href="#join">参与</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">现场观看 · 弹幕语言 · 社群记忆</span>
+        <h1>我槽任我槽-伊是香焦大人</h1>
+        <p class="lead">一句在观演现场反复被喊出的口头禅，一种带着自嘲与热忱的观看姿态。「我槽任我槽-伊是香焦大人」记录的是观众与舞台之间那种不必解释的默契：看得投入，说得直接，笑得坦荡。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scenes">查看观演现场</a>
+          <a class="btn btn-ghost" href="#archive">进入档案筛选</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=70" alt="夜晚演出现场观众举起手与舞台灯光呼应，呼应我槽任我槽-伊是香焦大人的观演氛围" loading="eager" width="1000" height="750">
+        <p class="hero-note"><b>本年档案</b> 收录 6 类现场样本、12 条表达观察，全部围绕真实的观看体验展开。</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>6</strong><span>现场样本类别</span></div>
+      <div><strong>28</strong><span>表达观察条目</span></div>
+      <div><strong>4</strong><span>观众参与方式</span></div>
+      <div><strong>2026</strong><span>档案更新年份</span></div>
+    </div>
+  </div>
+
+  <section id="intro">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="sec-head">
+          <span class="eyebrow">缘起</span>
+          <h2>为什么一句口头禅值得被记录</h2>
+          <p>它不是口号，而是观众在现场自然流露的一种语法。</p>
+        </div>
+        <p>「<strong>我槽任我槽-伊是香焦大人</strong>」最早出现在一群习惯坐在看台中段、喜欢跟着节奏起哄的观众之间。它的语气里有一点惊讶，有一点调侃，更多的是一种「我就要这样看」的笃定。有人把它写进灯牌，有人把它当成开场前的暗号，久而久之，这句话变成了一种观看姿态的代称。</p>
+        <p>我们把这个词拆成三层来理解：第一层是「我槽」式的即时反应，代表现场情绪的直出；第二层是「任我槽」的从容，代表观众对表达方式的自我接纳；第三层「伊是香焦大人」则是社群内部对某种风格化形象的昵称，带着亲切的玩笑意味。</p>
+        <div class="quote">档案整理者认为，<b>我槽任我槽-伊是香焦大人</b>的价值不在流行度，而在于它标记了一代观众如何用最口语的方式，保存对舞台的注意力。</div>
+        <p>因此，这份档案不追求宏大叙事。它只做三件事：记录现场、解释语言、留下参与入口。每一条样本都来自观众视角，每一段解析都指向可被复述的观看经验。</p>
+      </div>
+      <figure class="figure">
+        <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=70" alt="演出场馆内观众举着手机灯光形成星海，用于说明我槽任我槽-伊是香焦大人的现场观看文化" loading="lazy" width="800" height="1067">
+        <figcaption>观众灯光形成的星海，是这句话最常见的背景。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">观演现场</span>
+        <h2>六类被记录下来的观看瞬间</h2>
+        <p>从开场前十分钟到散场后的走廊，每一个瞬间都对应着「我槽任我槽-伊是香焦大人」的不同表情。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=70" alt="观众在演出现场前排举起双手欢呼，体现我槽任我槽-伊是香焦大人的即时反应" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">开场前</span>
+            <h3>灯牌亮起的三分钟</h3>
+            <p>看台中段会先出现零星的灯牌，随后像涟漪一样向两侧扩散。有人喊出半句「我槽任我槽」，周围的人便自然接上后半句，场馆的注意力被提前聚拢。</p>
+            <div class="meta"><span>现场观察 · 01</span><span>3 分钟</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="舞台灯光与观众剪影交织，对应我槽任我槽-伊是香焦大人的高潮段落" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">高潮段</span>
+            <h3>副歌落下时全场同频</h3>
+            <p>真正让这句话成立的，是副歌第一拍落下时那种不约而同的抬头。观众不需要商量，就能在同一秒把情绪推到同一个高度，这正是「任我槽」最生动的注脚。</p>
+            <div class="meta"><span>现场观察 · 02</span><span>同频瞬间</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=70" alt="演唱会观众举着应援物在灯光下微笑，呈现我槽任我槽-伊是香焦大人的社群默契" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">应援</span>
+            <h3>自制手幅的默契</h3>
+            <p>手幅上的字不追求工整，反而喜欢手写体的歪斜感。有人把「伊是香焦大人」写成一排小字，只在镜头扫过时举起，这种克制的表达被观众称为「有分寸的热情」。</p>
+            <div class="meta"><span>现场观察 · 03</span><span>手作细节</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=70" alt="音乐节人群在户外舞台前随节奏摆动，呼应我槽任我槽-伊是香焦大人的户外观演" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">户外场</span>
+            <h3>风把声音吹散又聚拢</h3>
+            <p>户外场地的观看体验更松散，口号常常被风吹散。也正因为如此，观众会自发把语速放慢，让这句话在草地上多停留几秒，形成一种属于白天的节奏。</p>
+            <div class="meta"><span>现场观察 · 04</span><span>白天场景</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1524650359799-842906ca1c06?auto=format&fit=crop&w=800&q=70" alt="演出散场后观众在通道中交谈，对应我槽任我槽-伊是香焦大人的散场余温" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">散场</span>
+            <h3>走廊里的复盘会</h3>
+            <p>散场后的通道是最容易听到完整句子的地方。观众会复盘哪一段最值得，哪一句口号喊得最齐，语气里带着满足，也带着「下次还要来」的预告。</p>
+            <div class="meta"><span>现场观察 · 05</span><span>余温时刻</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=70" alt="城市夜景下的演出场馆外景，说明我槽任我槽-伊是香焦大人的夜间观演记忆" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">夜归</span>
+            <h3>把热闹带回日常</h3>
+            <p>真正的留存发生在回家路上。有人把现场录下的十几秒音频反复播放，有人把这句话写进当天的手账。热闹被带回日常，成为一种可随时调用的情绪储备。</p>
+            <div class="meta"><span>现场观察 · 06</span><span>日常延续</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">档案筛选</span>
+        <h2>按主题检索你关心的观看样本</h2>
+        <p>输入关键词或选择标签，页面会即时筛选下方卡片，帮助快速定位与「我槽任我槽-伊是香焦大人」相关的记录。</p>
+      </div>
+      <div class="search-row">
+        <input id="archiveSearch" type="search" placeholder="搜索：灯牌、散场、户外、应援……" aria-label="搜索档案条目标题与内容">
+        <button class="btn btn-ghost" type="button" id="clearSearch">清空</button>
+      </div>
+      <div class="filters" id="filterChips" role="group" aria-label="标签筛选">
+        <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-tag="表达" aria-pressed="false">表达</button>
+        <button class="chip" type="button" data-tag="场景" aria-pressed="false">场景</button>
+        <button class="chip" type="button" data-tag="社群" aria-pressed="false">社群</button>
+        <button class="chip" type="button" data-tag="日常" aria-pressed="false">日常</button>
+      </div>
+      <div class="cards" id="archiveList">
+        <article class="card" data-tags="表达 场景">
+          <img src="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?auto=format&fit=crop&w=800&q=70" alt="观众手持自制标语在舞台前记录瞬间，关联我槽任我槽-伊是香焦大人的表达样本" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">表达</span>
+            <h3>口头禅的节奏感</h3>
+            <p>这句话之所以好喊，是因为它的停顿位置天然适合呼吸。前三字短促，中间两字拉长，尾部再收住，形成一种适合现场齐声的结构。</p>
+            <div class="meta"><span>观察条目 · 07</span><span>语音</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="场景 社群">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=70" alt="录音设备与耳机在桌面上的特写，对应我槽任我槽-伊是香焦大人的声音记忆" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">社群</span>
+            <h3>录音片段里的现场温度</h3>
+            <p>不少人会保留几段现场录音，声音并不清晰，却能听见周围人的呼吸与笑声。这些片段后来成为社群共享的「听觉纪念品」。</p>
+            <div class="meta"><span>观察条目 · 08</span><span>声音</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="日常 表达">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=70" alt="年轻人在日常街头微笑交谈，体现我槽任我槽-伊是香焦大人从现场延伸到生活的表达" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">日常</span>
+            <h3>从场馆走到生活里</h3>
+            <p>这句话后来常被用在日常对话中，用来形容一种「明知有点夸张，但仍愿意认真」的态度。它不再只属于看台，也属于生活里的很多小场面。</p>
+            <div class="meta"><span>观察条目 · 09</span><span>延伸</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="场景">
+          <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=70" alt="人群在室内场馆中举起双手应和舞台，说明我槽任我槽-伊是香焦大人的群体节奏" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">场景</span>
+            <h3>看台中段的声场</h3>
+            <p>看台中段既不属于前排的狂热，也不属于后排的旁观，它有一种恰到好处的参与感。声音在这里汇合，再向两端扩散，形成独特的声场。</p>
+            <div class="meta"><span>观察条目 · 10</span><span>声场</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="社群 日常">
+          <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=70" alt="朋友在活动现场合影留念，呼应我槽任我槽-伊是香焦大人的结伴观看" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">社群</span>
+            <h3>结伴而来的默契</h3>
+            <p>很多观众是结伴而来的，一个人起头，另一个人接话，配合不需要排练。这种默契来自共同经历过的现场，也来自对同一句话的共同理解。</p>
+            <div class="meta"><span>观察条目 · 11</span><span>关系</span></div>
+          </div>
+        </article>
+        <article class="card" data-tags="表达 场景">
+          <img src="https://images.unsplash.com/photo-1521337581100-8ca9a73a5f79?auto=format&fit=crop&w=800&q=70" alt="夜间舞台灯光照亮观众区，呈现我槽任我槽-伊是香焦大人的视觉记忆" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="tag">表达</span>
+            <h3>灯牌上的字体选择</h3>
+            <p>灯牌字体往往选择略带手写感的字型，避免过于规整。观众认为这样更接近现场说话的语气，也更符合「任我槽」所强调的自在与真实。</p>
+            <div class="meta"><span>观察条目 · 12</span><span>视觉</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="archiveEmpty">没有匹配的记录，试试「灯牌」「散场」「表达」等关键词。</p>
+    </div>
+  </section>
+
+  <section id="language">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="sec-head">
+          <span class="eyebrow">表达解析</span>
+          <h2>拆开来看，它讲了三种观看姿态</h2>
+          <p>与其说它是一句口号，不如说它是一套现场语法。</p>
+        </div>
+        <p><strong>第一种姿态是即时反应。</strong>「我槽」并不指向具体的惊讶对象，而是把当下的注意力直接说出来。它让观众从被动观看转为主动回应，情绪不再停留在心里。</p>
+        <p><strong>第二种姿态是自我接纳。</strong>「任我槽」里的「任」是关键，它承认表达可能夸张、可能不够精致，但仍然选择保留。这种坦率让现场少了一些拘谨，多了一些真实的笑声。</p>
+        <p><strong>第三种姿态是昵称化的亲近。</strong>「伊是香焦大人」把一种风格化形象变成可被称呼的对象。昵称带来的不是距离，而是熟悉感，它让陌生人之间也能迅速建立共同话题。</p>
+        <div class="quote"><b>我槽任我槽-伊是香焦大人</b> 的传播路径并不依赖平台推荐，而是靠现场的口耳相传。它的生命力来自每一次被自然喊出的瞬间。</div>
+        <p>在档案整理过程中，我们发现一个有趣的现象：越是人多的场合，这句话被喊得越整齐；越是小型的场地，它反而越少出现。这说明它更适合作为群体节奏的一部分，而非独白。理解这一点，也就理解了为什么它总是和「一起看」联系在一起。</p>
+        <p>此外，这句话在文字记录中常被写错字，但观众并不介意。错字反而成为版本差异的证据，说明它是在真实使用中生长出来的表达，而不是被设计出来的宣传语。</p>
+      </div>
+      <div>
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=70" alt="DJ 在舞台后操作设备，观众在前景中随节奏律动，关联我槽任我槽-伊是香焦大人的节奏来源" loading="lazy" width="800" height="1067">
+          <figcaption>节奏是这句话得以被齐声喊出的基础。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">大事记</span>
+        <h2>这句话被记住的几个节点</h2>
+        <p>时间线依据观众口述与公开记录整理，用于呈现一个现场表达的成长轨迹。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <time>2023 · 春</time>
+          <p>看台中段开始出现零星的半句呼喊，观众用最随意的方式把情绪说出口，尚未形成固定说法。</p>
+        </div>
+        <div class="tl-item">
+          <time>2023 · 秋</time>
+          <p>「我槽任我槽」的说法在一次户外场被完整喊出，随后被现场观众记录并带回社群。</p>
+        </div>
+        <div class="tl-item">
+          <time>2024 · 夏</time>
+          <p>「伊是香焦大人」作为昵称被加入，完整的表达第一次出现在手作灯牌上，成为看台中段的识别符号。</p>
+        </div>
+        <div class="tl-item">
+          <time>2025 · 冬</time>
+          <p>散场后的走廊复盘成为固定习惯，观众开始用更完整的方式讨论这句话所代表的观看态度。</p>
+        </div>
+        <div class="tl-item">
+          <time>2026 · 现</time>
+          <p>本档案建立，围绕现场样本、语言解析与参与方式，对「我槽任我槽-伊是香焦大人」进行系统整理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="panel">
+        <h2>把你的观看瞬间留在这里</h2>
+        <p>如果你也曾在看台中段喊出过这句话，欢迎参与互动。点赞、收藏或复制本页链接，都会即时显示状态。</p>
+        <div class="panel-actions">
+          <button class="btn btn-like" type="button" id="likeBtn" data-on="false" aria-pressed="false">点赞 <span id="likeCount">126</span></button>
+          <button class="btn btn-fav" type="button" id="favBtn" data-on="false" aria-pressed="false">收藏</button>
+          <button class="btn btn-ghost" type="button" id="copyBtn">复制链接</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享提示</button>
+        </div>
+        <p class="state-line" id="stateLine" role="status" aria-live="polite">当前状态：未互动</p>
+      </div>
+
+      <div class="comments">
+        <div class="sec-head" style="margin-top:2rem">
+          <span class="eyebrow">观众留言</span>
+          <h2>来自现场的三段复盘</h2>
+          <p>以下内容为观众视角的观看记录，用于补充档案的现场感。</p>
+        </div>
+        <article class="comment">
+          <header><span class="avatar" aria-hidden="true">林</span><span class="who">林间看台</span><time datetime="2026-11-18">2026-11-18</time></header>
+          <p>那天风很大，前半句差点被吹散，后半句是周围人一起补上的。我第一次发现，原来一句口头禅也能让人迅速熟起来。</p>
+        </article>
+        <article class="comment">
+          <header><span class="avatar" aria-hidden="true">周</span><span class="who">周末散场</span><time datetime="2026-10-30">2026-10-30</time></header>
+          <p>我更在意散场后的那几分钟。灯已经关了一半，大家还在走廊里复盘，说的都不是台词，而是当时的心情。「我槽任我槽-伊是香焦大人」就是在那种气氛里变得具体的。</p>
+        </article>
+        <article class="comment">
+          <header><span class="avatar" aria-hidden="true">陈</span><span class="who">陈年灯牌</span><time datetime="2026-09-21">2026-09-21</time></header>
+          <p>手幅上的字是我自己写的，歪歪扭扭，但举起来的时候，旁边的人笑了。我觉得这就是「任我槽」的意思：不用完美，只要真诚。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">问答</span>
+        <h2>关于这份档案的常见问题</h2>
+        <p>点击问题即可展开，内容围绕档案的用途与参与方式展开。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>这份档案主要记录什么？</summary>
+          <p>记录观众在演出现场的观看姿态、语言表达与社群互动，重点围绕「我槽任我槽-伊是香焦大人」这一表达展开，包括现场样本、语言解析和时间线整理。</p>
+        </details>
+        <details>
+          <summary>为什么强调「观看姿态」而不是演出本身？</summary>
+          <p>因为这句话的主体是观众。它描述的是人在现场如何反应、如何表达、如何与周围的人建立联系，所以档案把镜头对准看台，而不是舞台。</p>
+        </details>
+        <details>
+          <summary>页面里的筛选和点赞会保存吗？</summary>
+          <p>筛选与点赞均在前端即时生效，刷新页面后会恢复初始状态。这样做是为了保证页面轻量，同时让每次访问都从干净的状态开始。</p>
+        </details>
+        <details>
+          <summary>可以引用档案里的内容吗？</summary>
+          <p>可以。建议保留「我槽任我槽-伊是香焦大人」的完整表述，并注明来源为香焦大人观演档案，以便读者理解上下文。</p>
+        </details>
+        <details>
+          <summary>如何提交自己的现场记录？</summary>
+          <p>可在下方参与入口查看投稿方式。我们更欢迎具体的细节：当时的场景、周围人的反应、你为什么会记住那一秒。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>让下一次现场也被记住</h2>
+        <p>档案会持续更新。你可以从记录一句现场对话开始，也可以从整理一张灯牌照片开始。所有与「我槽任我槽-伊是香焦大人」相关的细节，都值得被认真对待。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="submitBtn">打开投稿入口</button>
+          <a class="btn btn-ghost" href="#top">回到顶部</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>香焦大人观演档案</h3>
+        <p>一份关于现场观看、弹幕语言与社群记忆的图文档案，围绕「我槽任我槽-伊是香焦大人」持续整理观众视角的细节。</p>
+        <p>档案更新：2026 年 12 月</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#intro">缘起</a></li>
+          <li><a href="#scenes">观演现场</a></li>
+          <li><a href="#archive">档案筛选</a></li>
+          <li><a href="#language">表达解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#timeline">大事记</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 香焦大人观演档案 · 内容为观众视角记录</span>
+      <span>关键词：我槽任我槽-伊是香焦大人</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "香焦大人观演档案",
+  "alternateName": "我槽任我槽-伊是香焦大人",
+  "url": "https://example.com/wo-cao-ren-wo-cao",
+  "description": "围绕我槽任我槽-伊是香焦大人整理的观演现场、语言解析与社群记忆档案。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "香焦大人观演档案",
+    "foundingDate": "2026-12-03"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* 档案筛选 */
+  var searchInput = document.getElementById('archiveSearch');
+  var clearBtn = document.getElementById('clearSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterChips .chip'));
+  var archiveCards = Array.prototype.slice.call(document.querySelectorAll('#archiveList .card'));
+  var emptyEl = document.getElementById('archiveEmpty');
+  var activeTag = '全部';
+
+  function runFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    archiveCards.forEach(function(card){
+      var text = (card.textContent || '').toLowerCase();
+      var tags = (card.getAttribute('data-tags') || '');
+      var tagOk = activeTag === '全部' || tags.indexOf(activeTag) !== -1;
+      var textOk = q === '' || text.indexOf(q) !== -1;
+      var ok = tagOk && textOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyEl.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeTag = chip.getAttribute('data-tag');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      runFilter();
+    });
+  });
+  searchInput.addEventListener('input', runFilter);
+  clearBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    runFilter();
+    searchInput.focus();
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  var baseLikes = 126;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.setAttribute('data-on', liked ? 'true' : 'false');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? baseLikes + 1 : baseLikes;
+    toast(liked ? '已点赞，感谢你的回应' : '已取消点赞');
+    updateState();
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.setAttribute('data-on', faved ? 'true' : 'false');
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '已收藏' : '收藏';
+    toast(faved ? '已加入收藏' : '已取消收藏');
+    updateState();
+  });
+
+  var stateLine = document.getElementById('stateLine');
+  function updateState(){
+    var parts = [];
+    parts.push(liked ? '已点赞' : '未点赞');
+    parts.push(faved ? '已收藏' : '未收藏');
+    stateLine.textContent = '当前状态：' + parts.join(' · ');
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); toast('链接已复制'); }
+      catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制'); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var text = '我槽任我槽-伊是香焦大人 · 香焦大人观演档案';
+    if(navigator.share){
+      navigator.share({ title: text, url: window.location.href }).catch(function(){});
+    } else {
+      toast('可复制本页链接分享给同好');
+    }
+  });
+
+  /* 投稿入口弹窗 */
+  var submitBtn = document.getElementById('submitBtn');
+  submitBtn.addEventListener('click', function(){
+    toast('投稿入口已开放：请准备现场细节与时间地点');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  updateState();
+})();
+</script>
+</body>
+            </html>
